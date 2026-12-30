@@ -1,0 +1,6 @@
+{
+  "name": "GK Auto Ledger - Automobile Garage Management System",
+  "description": "Professional bilingual (Hindi & English) Automobile Garage Management System with Vehicle Entries, Dues Payment Tracking, Dealer Account Ledger, PDF/Excel Reports, Barcode Scanner, Offline Sync, and Google Drive Backup.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

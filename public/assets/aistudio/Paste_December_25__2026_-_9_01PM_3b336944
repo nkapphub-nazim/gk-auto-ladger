@@ -1,0 +1,1122 @@
+GK AUTO LEDGER – APP UPDATE, PROFILE SETTINGS, DEALER LEDGER & COMPLETE CROSS-CHECKING
+
+Update my existing working GK Car Garage application and rename it to GK Auto Ledger.
+
+The attached screenshots are the reference for the current working application. Modify the existing project only. Do not create a new project or rebuild the application from scratch.
+
+Preserve the existing React, TypeScript, Vite, Firebase, Firestore, authentication system, business logic and all existing customer and garage records.
+
+---
+
+1. ADD A NEW SUB-SETTING: PROFILE SETTING
+
+Open:
+
+Menu → Settings → Garage Settings & Security
+
+Add a new professional sub-setting card named:
+
+Profile Setting
+
+Suggested subtitle:
+“Manage your personal profile, password and account preferences.”
+
+Suggested icon: User Circle / Profile icon.
+
+Keep the existing settings unchanged:
+
+- General Settings
+- Garage & Billing
+- Security & Verification
+- Staff, Roles & Permissions
+- Backup & Data Safety
+- All other existing settings.
+
+1.1 Profile Setting page
+
+Every authenticated user must have access to their own Profile Setting page, including:
+
+- Super Admin
+- Admin
+- Staff
+- Other existing authorized user roles.
+
+Each user must only see and manage their own permitted profile information.
+
+Design a clean, modern, mobile-friendly profile page with the following sections.
+
+A. Profile picture
+
+- Display current profile picture.
+- If no picture is available, show initials or a default profile icon.
+- Change Profile Picture button.
+- Allow selecting a photo from Gallery or Camera.
+- Show image preview before saving.
+- Allow removing or replacing the profile picture.
+- Save the profile picture for the correct logged-in account.
+- Show upload progress and success/error messages.
+- Update the profile picture throughout the application where appropriate.
+- Do not overwrite another user's profile picture.
+
+B. Personal account information
+
+Display:
+
+- Full name / Display name.
+- Registered username.
+- Registered email address.
+- Mobile number, if available.
+- User role: Super Admin / Admin / Staff.
+- Account status: Active / Inactive or existing status.
+- Garage name associated with the account.
+- Account creation date, if available.
+- Last login information, if already maintained.
+
+Important restrictions:
+
+- Registered username must be read-only and cannot be changed.
+- Registered login email ID must be read-only and cannot be changed.
+- Do not change Firebase Authentication UID.
+- Do not create a new authentication account when updating a profile.
+- Display name and contact information may be editable only where existing permissions allow.
+- Do not invent missing account information; show “Not available” when necessary.
+- Staff must not be allowed to change their role, account status or garage ownership.
+
+C. Change Password
+
+Add a secure Change Password section:
+
+- Current password.
+- New password.
+- Confirm new password.
+- Show/hide password icons.
+- Password validation.
+- Proper Firebase reauthentication where required.
+- Success message after password update.
+- Clear and understandable error messages.
+- If the user uses Google-only login and does not have a password, show appropriate available password setup/recovery options instead of incorrectly requesting an existing password.
+- Do not modify or delete the existing Firebase account.
+
+D. Other useful personal settings
+
+Add relevant account settings according to the existing application's functionality and permissions:
+
+- Profile picture management.
+- Editable personal display name where allowed.
+- Contact number management where permitted.
+- Personal notification preferences.
+- Service reminder notification preferences, where supported.
+- Personal language preference, if supported.
+- Personal theme preference, if supported.
+- Account security information.
+- Email verification status.
+- Mobile verification status, if available.
+- Logout button.
+- Save Changes button.
+- Cancel button.
+- Unsaved changes confirmation.
+
+Do not duplicate garage-wide administrative settings inside personal profile settings. Do not expose staff management, Firebase configuration or other users' private information to unauthorized users.
+
+E. Profile page layout
+
+At the top center:
+
+1. Profile picture.
+2. User's display name.
+3. Registered email address.
+4. User role.
+
+Below that, show separate professional cards:
+
+- Personal Information.
+- Account Information.
+- Password & Security.
+- Personal Preferences.
+
+Use responsive cards, clear icons, appropriate spacing, proper Back and Close buttons, and loading/saving states.
+
+The registered email moved from the Dashboard must be clearly visible at the top center of this Profile Setting page.
+
+---
+
+2. VEHICLE ENTRY LIST – CAR NAME TEXT CHANGE
+
+In the Vehicle Entry list, the vehicle model/name currently appears in light grey text underneath the vehicle registration number.
+
+Change only the vehicle name/model text style:
+
+- Text color: soft/light red, clearly readable.
+- Suggested color: #E57373 or another accessible soft red.
+- Font weight: Bold / 600–700.
+- Keep the registration number styling unchanged.
+- Keep bill number, customer name, date and all other information unchanged.
+- Maintain readability in both Light and Dark themes.
+- Do not change the actual vehicle data.
+
+Example:
+
+RJ20CH4943
+Grand i10 ← soft red and bold.
+
+Apply this consistently to the existing Vehicle Entry list wherever the vehicle name is displayed in this list.
+
+---
+
+3. DEALER ACCOUNT MAIN PAGE – ADD SEARCH OPTION
+
+Current page:
+
+Dealer Account Ledger
+
+Add a search box near the top of the Dealer Account main page, preferably below the page heading and above the dealer account list.
+
+Search box requirements
+
+- Search icon.
+- Placeholder: “Search dealer name, contact person or mobile number...”
+- Clear search button (X).
+- Live filtering while typing.
+- Case-insensitive matching.
+- Search by dealer/business name.
+- Search by contact person name.
+- Search by mobile number, where stored.
+- Preserve the Add Dealer Account button.
+- Preserve existing account balances and vehicle counts.
+- Show “No dealer account found” if no matching account exists.
+- Clearing the search must restore the complete existing dealer list.
+- Search must not modify, delete or duplicate any records.
+
+Example:
+Searching “Kota”, “Hasrat” or the stored mobile number should find the corresponding dealer account.
+
+---
+
+4. DEALER ACCOUNT DETAIL – OPEN ON A SEPARATE PAGE
+
+Currently, when a dealer account is selected, its detailed ledger is displayed at the bottom of the same Dealer Account Ledger page.
+
+Change this navigation behavior.
+
+New behavior
+
+When the user clicks any dealer account card, for example:
+
+- Apna car bazar
+- Kota car choice
+- Bhawar ji car bazar
+- Mahindra first choice
+- Tata Car Bazar
+
+Open that specific dealer's complete account details on a separate full page/view.
+
+Do not show the selected dealer's detail at the bottom of the main dealer list.
+
+Main Dealer Account page
+
+Show:
+
+- Dealer Account Ledger heading.
+- Search box.
+- Add Dealer Account button.
+- Existing dealer account cards.
+- Dealer name.
+- Contact person.
+- Vehicle count.
+- Current balance.
+
+Clicking a dealer card should open its individual ledger page.
+
+Individual Dealer Account Detail page
+
+At the top:
+
+- Back arrow button.
+- Selected dealer name.
+- Close (X) button.
+- Contact person and other existing dealer details.
+- Existing Edit and Delete buttons with their current permissions and confirmation behavior.
+
+Then retain all existing dealer ledger functionality:
+
+- From Date.
+- To Date.
+- Add Payment.
+- PDF export.
+- Excel export.
+- WhatsApp sharing.
+- Opening Balance.
+- Total Bills.
+- Total Payments.
+- Closing Balance.
+- Complete transaction table.
+- Bill and payment entries.
+- Existing payment references.
+- Individual transaction PDF and WhatsApp options.
+- All existing calculations and date filtering.
+
+Navigation requirements
+
+- Back arrow returns to the Dealer Account main list.
+- Close (X) returns to the appropriate previous page or Dashboard according to the existing navigation system.
+- Android hardware Back button returns to the Dealer Account list.
+- Browser Back button should work correctly where applicable.
+- Closing the dealer detail must not close the entire application.
+- No duplicate detail panels.
+- No automatic scrolling to the bottom of the dealer list.
+- Do not open a blank page.
+- Do not change the selected dealer's database ID.
+- Do not mix transactions belonging to different dealers.
+- Preserve the current date filters where appropriate when returning to the detail.
+- Handle direct navigation and browser refresh safely according to the existing routing system.
+
+Financial calculation
+
+Keep the existing calculation exactly as it is:
+
+Closing Balance = Opening Balance + Total Bills − Total Payments
+
+Do not alter existing payment history, opening balances, bills, transaction IDs or dealer relationships.
+
+All financial values must continue to come from the actual existing data.
+
+---
+
+5. DASHBOARD – REARRANGE SECTIONS ONLY
+
+On the Dashboard, change the position of the following sections.
+
+Only rearrange their visual order. Do not modify their functionality, calculations, data source, record structure or click behavior.
+
+Required Dashboard order
+
+Keep the upper Dashboard section and its existing working elements:
+
+- Logged-in user account information.
+- Daily Entry.
+- Dues Payment.
+- Dealer Account.
+- Create New Account / Customer Type.
+- Service Reminders.
+- Existing working buttons and cards.
+
+After these, arrange the main Dashboard sections in this order:
+
+First: All 10 existing Dashboard summary boxes
+
+Keep all existing summary boxes together, including:
+
+- Today's Entries.
+- Today's Billing.
+- Other existing summary boxes.
+
+There are approximately 10 boxes in the current Dashboard section. Keep the complete existing group of summary boxes before Recent Entries.
+
+Do not invent new boxes or remove existing boxes.
+
+Do not change:
+
+- Box calculations.
+- Labels, except explicitly requested elsewhere.
+- Counts.
+- Amounts.
+- Colors.
+- Click actions.
+- Filters.
+- Linked records.
+
+Second: Recent Entries
+
+Move the entire Recent Entries section below all the existing Dashboard summary boxes.
+
+Keep:
+
+- Existing recent entry records.
+- Existing record order.
+- Bill numbers.
+- Vehicle names.
+- Customer information.
+- Dates.
+- Status.
+- Click-to-open behavior.
+- Existing navigation and actions.
+
+Third: Vehicle Status Breakdown
+
+Place the entire Vehicle Status Breakdown section immediately after Recent Entries.
+
+Keep all existing status calculations and clickable functionality unchanged.
+
+Fourth: Monthly Bill & Collection Graph
+
+Place the Monthly Bill and Collection graph section after Vehicle Status Breakdown.
+
+This must be the last main Dashboard data section.
+
+Keep:
+
+- Existing monthly graph.
+- Billing data.
+- Collection data.
+- Month labels.
+- Graph calculations.
+- Existing filters.
+- Existing chart colors.
+- Existing tooltips and interactions.
+
+Final visual order
+
+1. Existing upper Dashboard section.
+2. All existing Dashboard summary boxes.
+3. Recent Entries.
+4. Vehicle Status Breakdown.
+5. Monthly Bill & Collection Graph.
+
+Important:
+Only move the existing sections/components. Do not rewrite their business logic. Do not change their Firebase queries, calculations or data structures.
+
+---
+
+6. CHANGE APPLICATION NAME
+
+Change the application display name:
+
+Old name: GK Car Garage
+
+New name: GK Auto Ledger
+
+Use the exact spelling:
+
+GK Auto Ledger
+
+Check and update the user-visible application name where appropriate:
+
+- Main application header.
+- Login page application title.
+- Dashboard header.
+- Sidebar/menu title.
+- About Us application title.
+- Browser page title.
+- PWA application display name.
+- PWA short name, where appropriate.
+- Installable application display label.
+- Application-generated page headings where the old application name is used.
+- Android application display label if the current project contains Android configuration.
+- Exit confirmation text.
+- Other user-visible branding labels that refer to the old application name.
+
+Preserve the existing application logo, design and theme unless a text label specifically requires updating.
+
+Important database safety
+
+This is a branding/display-name change only.
+
+Do not change:
+
+- Firebase Project ID.
+- Firebase app ID.
+- Firebase Authentication configuration.
+- Firebase API configuration.
+- Firestore database.
+- Firestore collection names.
+- Firestore document IDs.
+- Existing user IDs.
+- Existing authentication accounts.
+- Existing garage IDs.
+- Existing customer IDs.
+- Existing dealer IDs.
+- Existing vehicle entries.
+- Existing payments.
+- Existing Udhari records.
+- Existing Car Bazar / Dealer Account records.
+- Existing parts and labour records.
+- Existing backup records.
+- Existing staff records.
+- Existing profile records.
+- Existing storage paths without a safe migration plan.
+- Existing local storage keys where changing them would cause data loss.
+- Existing Drive backup identifiers or folder references.
+- Existing package/application identifiers solely for renaming the display name.
+
+Do not create a new Firebase project or new database.
+
+Do not delete or reset existing application data.
+
+Existing users must continue to access their original accounts and records after the application name change.
+
+Where old branding appears inside historical records or existing transaction IDs, do not alter the historical records merely for branding purposes.
+
+---
+
+7. DASHBOARD USER ACCOUNT CARD REDESIGN
+
+At the top of the Dashboard, modify the existing logged-in user account card.
+
+Current card contains:
+
+- User initials.
+- User name.
+- Email address.
+- Active Account status.
+
+New layout
+
+Left side:
+
+- Existing profile picture or user initials.
+- Logged-in user's display name.
+- Garage name directly underneath the user's name.
+
+Right side:
+
+- User type/role at the top.
+- Account status underneath the role.
+
+Example layout:
+
+Left side
+
+- Profile picture / initials.
+- User Name.
+- Garage Name.
+
+Right side
+
+- SUPER ADMIN
+- Active Account.
+
+Other examples:
+
+- ADMIN
+
+- Active Account.
+
+- STAFF
+
+- Active Account.
+
+Requirements
+
+- Fetch the actual currently logged-in user's name.
+- Fetch the garage name associated with that user's existing account.
+- Fetch the actual user role from the existing authorization system.
+- Fetch the actual account status.
+- Do not hardcode a name, garage name or role.
+- Do not display “Super Admin” for every user.
+- Do not display another user's garage information.
+- If garage name is unavailable, show a neutral fallback such as “Garage name not set”.
+- If role is unavailable, use the existing authorization logic or show “User” rather than inventing a privileged role.
+- Preserve existing permissions.
+
+Email address
+
+Remove/hide the registered email address from the Dashboard account card.
+
+Move the email display to the Profile Setting page, at the top center, directly below the user's name.
+
+Do not delete the email from Firebase or user profile data.
+
+Alignment
+
+- Move the existing account status slightly lower on the right side.
+- Place user role directly above account status.
+- Align both properly.
+- Keep the account card compact.
+- Make it responsive for 360px, 375px, 412px and larger screens.
+- Avoid text overlapping.
+- Allow long user and garage names to wrap or truncate gracefully.
+- Keep the existing profile card colors and overall design unless minor styling is necessary.
+
+Suggested layout:
+
+[Profile]  User Name                SUPER ADMIN
+Garage Name              Active Account
+
+Use real account data for every logged-in user.
+
+---
+
+8. CROSS-CHECK ALL PREVIOUS APPLICATION UPDATES
+
+After implementing the changes above, review all previous changes made to the existing project, including the earlier Dashboard, Entry, Menu, Reports, Settings, Login, Navigation, Billing and Dealer Account updates.
+
+Do not only implement the latest request. Verify that the earlier updates have not broken.
+
+A. Application and authentication
+
+Check:
+
+- Google login.
+- Email/password login.
+- Mobile OTP login, where enabled and configured.
+- Logout.
+- Existing Firebase account recognition.
+- Existing user role recognition.
+- Correct garage data loading.
+- Profile data isolation.
+- Authentication errors displayed correctly.
+- No accidental creation of duplicate accounts.
+- Existing users can still log in with their original credentials.
+
+Do not hide real Firebase errors.
+
+Do not claim a login method works if the necessary Firebase provider configuration is missing.
+
+B. Dashboard
+
+Check:
+
+- Logged-in user name.
+- Garage name.
+- User role.
+- Account status.
+- Daily Entry.
+- Dues Payment.
+- Dealer Account.
+- Customer account buttons.
+- Service Reminders.
+- Today's Entries.
+- Today's Billing.
+- All existing summary boxes.
+- Recent Entries.
+- Vehicle Status Breakdown.
+- Monthly Bill & Collection Graph.
+- All cards and buttons open the correct real records.
+- Dashboard values match the actual stored records.
+- Current month delivered vehicle count uses the correct delivery date.
+- Previous month data remains available.
+- No duplicate bottom navigation overlapping the content.
+
+Preserve the existing business calculations.
+
+C. New Vehicle Entry and editing
+
+Check the previously requested arrangement:
+
+Vehicle information section
+
+- Entry Date.
+- Bill Number.
+- Bill Type.
+- Customer Type.
+- Registration Number.
+- Vehicle Name / Model.
+- Vehicle Company.
+- Meter Reading.
+- Car Owner Name.
+- Contact Number.
+- Alternate Contact.
+- Address / Place.
+- Work Details.
+- Other existing vehicle information fields.
+
+Vehicle photo section
+
+- Single Vehicle Photo upload button.
+- Camera and Gallery options after clicking.
+- Photo preview.
+- Existing photo functionality.
+
+Vehicle status and service section
+
+- Vehicle Status.
+- Enable / Update Service Reminder.
+- Ability to save the entry at the appropriate stage.
+- Preserve validation and existing entry saving behavior.
+
+Parts, Labour and Payment section
+
+- Parts Total.
+- Labour Charges.
+- Add Part.
+- Add Labour.
+- Barcode Scanner.
+- Existing parts/labour item rows.
+- Advance Payment button.
+- Multiple advance payment records.
+- Advance payment date.
+- Payment mode.
+- Payment reference, where applicable.
+- Advance payment history.
+- Correct calculation of total advance received.
+- Correct final bill balance after deducting advances.
+- Other Charges.
+- Discount.
+- Total Bill Amount.
+- Paid Amount.
+- Due Amount.
+- Payment Date.
+- Payment Mode.
+- UTR / Reference Number.
+- All remaining relevant existing fields.
+
+Bill Book Photo
+
+- Single Bill Book Photo upload button.
+- Camera and Gallery options.
+- Photo preview.
+- Existing bill photo functionality.
+
+Final fields
+
+- Delivery Date.
+- Remarks / Notes.
+- Mechanic / Staff Name in its appropriate section.
+- Any other existing field placed according to its purpose.
+- Save Entry.
+- Cancel.
+- Close.
+- Edit Entry.
+
+No existing field or working button should be removed.
+
+D. Advance payment cross-check
+
+Verify the previously requested multiple advance payment feature carefully.
+
+Example test case:
+
+- Parts: ₹5,000.
+- Labour: ₹2,000.
+- Other Charges: ₹500.
+- Discount: ₹500.
+- Total Bill: ₹7,000.
+- Advance 1: ₹1,000.
+- Advance 2: ₹1,500.
+- Total Advance: ₹2,500.
+- Remaining Due: ₹4,500.
+
+Requirements:
+
+- Multiple advances can be added on different dates.
+- Every advance has its own date and transaction identity.
+- Each advance is linked to the correct vehicle entry.
+- Advances are not counted twice.
+- Advance payments are included correctly in final payment calculations.
+- Editing an entry must not duplicate advance transactions.
+- Saving an entry multiple times must not create duplicate payments.
+- Dealer ledger and general customer accounts must remain consistent.
+- Payment history must remain traceable.
+- Existing historical payments must not be altered unexpectedly.
+- Refund/overpayment handling should not silently discard money.
+- Show a proper balance or credit indication where applicable.
+- Reports must distinguish total billing from total money received.
+
+Do not change existing accounting behavior without checking all affected calculations.
+
+E. Dealer Account and Udhari
+
+Check:
+
+- Dealer search.
+- Dealer account list.
+- Separate dealer detail page.
+- Add dealer.
+- Edit dealer.
+- Delete confirmation.
+- Opening Balance.
+- Total Bills.
+- Total Payments.
+- Closing Balance.
+- Add Payment.
+- Payment history.
+- Transaction IDs.
+- Date filtering.
+- PDF export.
+- Excel export.
+- WhatsApp sharing.
+- Vehicle count.
+- Correct dealer-linked entries.
+- Udhari calculations.
+- Customer balances.
+- No duplicate transactions.
+- No missing existing records.
+- Correct handling of advance payments.
+
+F. Search and Vehicle Entry list
+
+Check:
+
+- Vehicle registration search.
+- Customer name search.
+- Mobile number search, if available.
+- Bill number search.
+- Status filters.
+- Customer type filters.
+- Pending.
+- In Repair.
+- Ready.
+- Delivered.
+- Existing record detail opening.
+- Correct vehicle name styling.
+- Correct date display.
+- Existing pagination or scrolling behavior.
+- No clipped customer or vehicle information on mobile.
+
+G. Reports
+
+Check:
+
+- Daily reports.
+- Monthly reports.
+- Date filters.
+- Billing totals.
+- Collection totals.
+- Advance payments.
+- Outstanding amounts.
+- Dealer account reports.
+- Existing PDF export.
+- Existing Excel export.
+- WhatsApp sharing, where implemented.
+- Correct financial calculations.
+- Responsive two-column report buttons where previously requested.
+- Equal button sizes and alignment.
+- No missing records in reports.
+
+H. Menu and Settings
+
+Check all existing menu options and functions:
+
+- Udhari.
+- Car Bazar / Dealer Account.
+- Parts / Barcode.
+- Drive Backup.
+- Recycle Bin.
+- Settings.
+- Admin Lock.
+- About Us.
+- Contact Us.
+- All other existing menu items.
+
+Check Settings:
+
+- New Profile Setting.
+- General Settings.
+- Garage & Billing.
+- Security & Verification.
+- Staff, Roles & Permissions.
+- Backup & Data Safety.
+- Theme and wallpaper.
+- Language.
+- Garage details.
+- Bill settings.
+- Next bill number.
+- Email verification.
+- Mobile verification.
+- Password management.
+- Staff permissions.
+- Backup status.
+- Save and Cancel buttons.
+- Loading and error messages.
+
+Ensure each setting opens the correct page and saves to the correct account or garage.
+
+I. Back, Close and navigation
+
+Check every modified page:
+
+- Back button works.
+- Close (X) button works.
+- Android hardware Back works.
+- Browser Back works where applicable.
+- Dialogs close before leaving the page.
+- Unsaved changes confirmation works.
+- Entry editing does not lose data unexpectedly.
+- Dashboard exit confirmation works.
+- Exit confirmation uses the new application name:
+
+“Exit GK Auto Ledger?”
+
+Buttons:
+
+- Yes.
+- No.
+
+Yes should exit according to the existing supported application behavior.
+
+No should remain on the Dashboard.
+
+Do not introduce duplicate navigation bars.
+
+J. Other existing functions
+
+Check:
+
+- Barcode scanner.
+- Parts catalog.
+- Parts and labour calculations.
+- Camera permissions.
+- Gallery selection.
+- Vehicle photo.
+- Bill book photo.
+- Profile photo.
+- Service reminder.
+- Google Drive backup.
+- Restore functionality, where implemented.
+- Recycle Bin.
+- Restore deleted records.
+- Permanent delete confirmation.
+- PDF generation.
+- Excel generation.
+- Print/share actions.
+- WhatsApp actions.
+- About Us.
+- Contact Us.
+- Phone call links.
+- Email links.
+- Light/Dark theme.
+- Wallpaper.
+- Responsive mobile design.
+- Existing PWA behavior.
+- Existing Firebase connectivity.
+
+Do not claim a feature has been successfully tested if the environment cannot actually test it. Clearly distinguish implemented, tested and externally configured features.
+
+---
+
+9. DATA FLOW AND FIREBASE SAFETY – MANDATORY
+
+Before changing code, inspect the existing project and identify the actual:
+
+- Firebase configuration.
+- Authentication implementation.
+- User profile structure.
+- Garage profile structure.
+- Staff role structure.
+- Vehicle entry structure.
+- Dealer account structure.
+- Payment transaction structure.
+- Advance payment structure.
+- Existing Dashboard components.
+- Existing routing/navigation system.
+- Existing settings components.
+
+Use the actual project implementation. Do not assume collection names or create unnecessary replacement structures.
+
+Mandatory rules
+
+1. Never create a new Firebase project.
+2. Never replace the existing Firebase configuration.
+3. Never create demo data or dummy accounts.
+4. Never delete existing records.
+5. Never reset the existing database.
+6. Never overwrite the entire existing collection.
+7. Never change existing record IDs unnecessarily.
+8. Never change authentication UIDs.
+9. Never change the logged-in user's registered email.
+10. Never change the registered username.
+11. Never expose private user data to other users.
+12. Never grant additional administrative permissions through the UI.
+13. Preserve existing Firestore security rules.
+14. Do not weaken security rules to make a feature work.
+15. Preserve existing garage and staff access restrictions.
+16. Preserve existing customer, dealer and vehicle relationships.
+17. Preserve all historical bills and payments.
+18. Avoid duplicate financial transactions.
+19. Use the existing source of truth for financial data.
+20. Preserve backward compatibility with old records.
+21. Handle missing new fields gracefully in old records.
+22. Do not require existing users to re-register.
+23. Do not remove existing functionality.
+24. Do not introduce breaking schema changes.
+25. Do not use hardcoded personal names, email addresses, balances or roles.
+26. Do not expose secrets or private credentials in source code.
+27. Do not claim database safety without checking the actual code paths.
+28. If a schema change is genuinely required, explain it before applying any destructive migration.
+
+---
+
+10. MOBILE UI AND DESIGN QUALITY
+
+Maintain the existing professional design.
+
+Requirements:
+
+- Mobile-first layout.
+- Responsive width.
+- Proper spacing.
+- Clean cards.
+- Readable text.
+- Touch-friendly buttons.
+- Consistent icon sizes.
+- No horizontal overflow for ordinary pages.
+- Transaction tables may scroll horizontally when necessary.
+- Sticky navigation must not hide page content.
+- Add sufficient bottom padding so content remains visible above fixed navigation.
+- Support Light and Dark modes.
+- Maintain existing blue application theme.
+- Soft red bold vehicle name.
+- Clear active/inactive status colors.
+- Proper loading indicators.
+- Empty states.
+- Error states.
+- Success messages.
+- Confirmation dialogs for destructive actions.
+
+Test layouts at:
+
+- 320px.
+- 360px.
+- 375px.
+- 390px.
+- 412px.
+- 768px and larger.
+
+Do not remove desktop responsiveness.
+
+---
+
+11. IMPLEMENTATION PROCESS
+
+Work on the existing source code directly.
+
+Follow this order:
+
+Step 1 – Inspect
+
+Inspect the current relevant source files, components, types, Firebase services and navigation logic.
+
+Identify the existing implementation before editing.
+
+Step 2 – Implement
+
+Implement:
+
+1. Profile Setting.
+2. Vehicle name text styling.
+3. Dealer search.
+4. Separate dealer detail page.
+5. Dashboard section rearrangement.
+6. Application branding change.
+7. Dashboard user account card redesign.
+
+Step 3 – Verify data flow
+
+Check that:
+
+- Authenticated user → correct user profile.
+- User profile → correct garage.
+- Garage → correct entries.
+- Entries → correct payments.
+- Payments → correct dealer/customer ledger.
+- Dealer account → correct transactions.
+- Dashboard → correct calculated summaries.
+- Reports → correct stored data.
+- Profile changes → correct logged-in user only.
+
+Step 4 – Cross-check previous updates
+
+Review all previously modified functionality listed in Section 8.
+
+Fix any actual issue found, without removing existing functionality.
+
+Step 5 – Run available project checks
+
+Run, if available:
+
+- TypeScript type checking.
+- Existing lint checks.
+- Production build.
+- Existing automated tests.
+- Relevant component checks.
+- Routing checks.
+- Responsive layout checks.
+- Financial calculation tests.
+
+Use the existing project commands where appropriate, such as:
+
+npm run lint
+npm run build
+
+If a check fails, fix the relevant errors and run it again.
+
+Do not falsely report a successful test or build.
+
+Step 6 – Final verification report
+
+After completing the changes, provide a detailed but clear report in Hindi.
+
+Use the following format:
+
+1. Successfully implemented changes
+
+List all changes completed.
+
+2. Files modified
+
+List the actual modified source files.
+
+3. Previous functionality cross-check
+
+Provide status for each important feature:
+
+- Working / verified.
+- Implemented but not fully tested.
+- Requires external Firebase configuration.
+- Issue found and fixed.
+- Still pending.
+
+4. Firebase and data safety
+
+Explain:
+
+- Whether the existing Firebase project was preserved.
+- Whether collection names were preserved.
+- Whether existing records were untouched.
+- Whether authentication accounts were preserved.
+- Whether any schema changes were made.
+- Whether any migration is required.
+- Whether financial calculations were changed.
+
+Only report what was actually verified.
+
+5. Issues found and fixed
+
+List every meaningful issue discovered during cross-checking and explain the correction.
+
+6. Remaining issues or limitations
+
+Mention any genuine blocker, missing configuration, unavailable file or test that could not be completed.
+
+7. Build status
+
+Report:
+
+- TypeScript status.
+- Production build status.
+- Existing tests status.
+- Any remaining errors.
+
+8. APK readiness
+
+Explain whether the existing web project is ready for Android packaging and what remains to be done.
+
+Do not claim an APK was generated unless an actual APK file was successfully built.
+
+---
+
+FINAL NON-NEGOTIABLE REQUIREMENTS
+
+- Existing project only.
+- Existing Firebase project only.
+- Existing users and records must remain safe.
+- No demo data.
+- No destructive database changes.
+- No unnecessary rewriting.
+- No removal of existing features.
+- No hardcoded user information.
+- No fake successful testing reports.
+- No unauthorized access to other user profiles.
+- No changes to financial calculations during Dashboard rearrangement.
+- Dealer details must open on a separate page.
+- Dealer search must work.
+- Profile Setting must be account-specific.
+- Username and registered email must be read-only.
+- Dashboard must show actual garage name and actual user role.
+- Dashboard email must be hidden, not deleted.
+- New application display name must be exactly GK Auto Ledger.
+- Cross-check all previous updates.
+- Fix genuine issues found.
+- Tell me exactly what was changed and what could not be verified.
+
+Please complete these changes carefully and preserve the entire existing application's functionality and data.

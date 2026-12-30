@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// Reference Firebase Storage Security Rules for future Blaze Storage upgrade.
+// Currently GK Auto Ledger stores compressed receipts (<= 520 KB) directly in
+// Firestore `/paymentReceipts/{receiptId}` with matching server-time & owner rules.
+// If migrating receipts to Firebase Storage on the Blaze plan, deploy this file:
+//   firebase deploy --only storage
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSuperAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email.lower() == 'gkcargarage@gmail.com'
+          || request.auth.token.email.lower() == 'nkapphub@gmail.com'
+        );
+    }
+
+    // Payment QR vault — readable only by Super Admin or an Admin with active unlocked QR
+    match /paymentQrVault/{fileName} {
+      allow read: if isSuperAdmin()
+        || (
+          request.auth != null
+          && firestore.exists(/databases/(default)/documents/billingAccounts/$(request.auth.uid))
+          && firestore.get(/databases/(default)/documents/billingAccounts/$(request.auth.uid)).data.qrAccess.enabled == true
+          && firestore.get(/databases/(default)/documents/billingAccounts/$(request.auth.uid)).data.qrAccess.expiresAt > request.time
+        );
+      allow write: if isSuperAdmin()
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|jpg|png|webp)');
+    }
+
+    // Payment receipts — only owning Admin or Super Admin may read; owning Admin may upload once
+    match /paymentReceipts/{adminUid}/{receiptId} {
+      allow read: if isSuperAdmin() || (request.auth != null && request.auth.uid == adminUid);
+      allow create: if request.auth != null
+        && request.auth.uid == adminUid
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('(image/(jpeg|jpg|png|webp)|application/pdf)');
+      allow update, delete: if false;
+    }
+
+    // Default deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

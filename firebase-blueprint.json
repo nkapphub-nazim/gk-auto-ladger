@@ -1,0 +1,655 @@
+{
+  "entities": {
+    "GarageProfile": {
+      "title": "GarageProfile",
+      "description": "Garage account settings and profile scoped strictly to the owning user UID.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "garageName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "gstNumber": { "type": "string", "maxLength": 40 },
+        "nextBillNumber": { "type": "integer" },
+        "defaultGstRate": { "type": "number" },
+        "invoicePrefix": { "type": "string", "maxLength": 16 },
+        "autoBackupEnabled": { "type": "boolean" },
+        "syncOnNewEntry": { "type": "boolean" },
+        "adminPinHash": { "type": "string", "maxLength": 128 },
+        "adminPinSalt": { "type": "string", "maxLength": 64 },
+        "lastDriveBackupAt": { "type": "string", "maxLength": 64 },
+        "driveFolderId": { "type": "string", "maxLength": 128 },
+        "drivePhotosFolderId": { "type": "string", "maxLength": 128 },
+        "language": { "type": "string", "enum": ["hi", "en"] },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "garageName", "email", "nextBillNumber", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Garage staff member record with assigned access role (Admin, Manager, Employee).",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "role": { "type": "string", "enum": ["Admin", "Manager", "Employee"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "VehicleEntry": {
+      "title": "VehicleEntry",
+      "description": "Single automobile repair entry with normal/GST bill details, customer details, status, line items, and photo references.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entryDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "year": { "type": "integer" },
+        "registrationNumber": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "vehicleName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "vehicleCompany": { "type": "string", "maxLength": 80 },
+        "workDetails": { "type": "string", "maxLength": 1000 },
+        "customerType": { "type": "string", "enum": ["General", "CarBazar"] },
+        "carBazarId": { "type": "string", "maxLength": 128 },
+        "carBazarName": { "type": "string", "maxLength": 120 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "contactNumber": { "type": "string", "maxLength": 24 },
+        "alternateContactNumber": { "type": "string", "maxLength": 24 },
+        "address": { "type": "string", "maxLength": 240 },
+        "billNumber": { "type": "integer" },
+        "billType": { "type": "string", "enum": ["Normal", "GST"] },
+        "customerGstin": { "type": "string", "maxLength": 24 },
+        "hsnSac": { "type": "string", "maxLength": 24 },
+        "gstMode": { "type": "string", "enum": ["CGST_SGST", "IGST"] },
+        "gstRate": { "type": "number" },
+        "taxableAmount": { "type": "number" },
+        "cgst": { "type": "number" },
+        "sgst": { "type": "number" },
+        "igst": { "type": "number" },
+        "totalGst": { "type": "number" },
+        "meterReading": { "type": "number" },
+        "partsTotal": { "type": "number" },
+        "labourTotal": { "type": "number" },
+        "otherCharges": { "type": "number" },
+        "discount": { "type": "number" },
+        "billAmount": { "type": "number" },
+        "totalPaid": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["Cash", "UPI", "Bank", "Other"] },
+        "mechanicName": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["Pending", "In Repair", "Ready", "Delivered"] },
+        "deliveryDate": { "type": "string", "maxLength": 20 },
+        "remarks": { "type": "string", "maxLength": 1000 },
+        "lineItems": { "type": "array" },
+        "photos": { "type": "array" },
+        "createdByEmail": { "type": "string", "maxLength": 180 },
+        "updatedByEmail": { "type": "string", "maxLength": 180 },
+        "isDeleted": { "type": "boolean" },
+        "deletedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "entryDate",
+        "year",
+        "registrationNumber",
+        "vehicleName",
+        "customerType",
+        "ownerName",
+        "billNumber",
+        "billAmount",
+        "totalPaid",
+        "dueAmount",
+        "status",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Immutable individual payment receipt transaction with unique ID.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "transactionId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "entryId": { "type": "string", "maxLength": 128 },
+        "billNumber": { "type": "integer" },
+        "registrationNumber": { "type": "string", "maxLength": 32 },
+        "vehicleName": { "type": "string", "maxLength": 100 },
+        "customerType": { "type": "string", "enum": ["General", "CarBazar"] },
+        "carBazarId": { "type": "string", "maxLength": 128 },
+        "carBazarName": { "type": "string", "maxLength": 120 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "contactNumber": { "type": "string", "maxLength": 24 },
+        "amount": { "type": "number" },
+        "paymentDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "year": { "type": "integer" },
+        "paymentMode": { "type": "string", "enum": ["Cash", "UPI", "Bank", "Other"] },
+        "referenceNumber": { "type": "string", "maxLength": 80 },
+        "receivedByEmail": { "type": "string", "maxLength": 180 },
+        "idempotencyKey": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "isReversed": { "type": "boolean" },
+        "reversedReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "transactionId",
+        "customerType",
+        "ownerName",
+        "amount",
+        "paymentDate",
+        "year",
+        "paymentMode",
+        "isReversed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CarBazarAccount": {
+      "title": "CarBazarAccount",
+      "description": "Separate dealer ledger account for Car Bazar customers.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "contactNumber": { "type": "string", "maxLength": 24 },
+        "address": { "type": "string", "maxLength": 240 },
+        "openingBalance": { "type": "number" },
+        "openingBalanceDate": { "type": "string", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "openingBalance", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "EditHistory": {
+      "title": "EditHistory",
+      "description": "Audit log tracking every edit, correction, reversal, or delete/restore action.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityType": { "type": "string", "enum": ["entry", "payment", "carBazar", "part", "backup", "staff"] },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "billNumber": { "type": "integer" },
+        "registrationNumber": { "type": "string", "maxLength": 32 },
+        "action": { "type": "string", "enum": ["create", "update", "delete", "restore", "reverse", "payment", "backup"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "editedByEmail": { "type": "string", "maxLength": 180 },
+        "changes": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "entityType", "entityId", "action", "summary", "createdAt"]
+    },
+    "SparePartItem": {
+      "title": "SparePartItem",
+      "description": "Spare parts and labour service catalog entry supporting barcode scanning.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "barcode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Part", "Oil", "Labour", "Other"] },
+        "rate": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "company": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "barcode", "name", "category", "rate", "createdAt", "updatedAt"]
+    },
+    "BackupRecord": {
+      "title": "BackupRecord",
+      "description": "Metadata tracking Google Drive and manual backup snapshots.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "driveFileId": { "type": "string", "maxLength": 160 },
+        "backupType": { "type": "string", "enum": ["manual", "auto", "export"] },
+        "yearScope": { "type": "string", "maxLength": 20 },
+        "entryCount": { "type": "integer" },
+        "paymentCount": { "type": "integer" },
+        "carBazarCount": { "type": "integer" },
+        "sizeBytes": { "type": "integer" },
+        "backupDate": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "fileName", "backupType", "entryCount", "paymentCount", "backupDate", "createdAt"]
+    },
+    "AppAccount": {
+      "title": "AppAccount",
+      "description": "Top-level account approval registry enforcing pending/active/blocked status and single-role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "displayName": { "type": "string" },
+        "garageId": { "type": "string" },
+        "garageName": { "type": "string" },
+        "joinCodeUsed": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "status": { "type": "string", "enum": ["pending", "active", "blocked"] },
+        "garageApproved": { "type": "boolean" },
+        "approvedBy": { "type": "string" },
+        "approvedAt": { "type": "string" },
+        "statusNote": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "phone", "displayName", "garageId", "garageName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "GarageRecord": {
+      "title": "GarageRecord",
+      "description": "1-Admin-per-garage registry record holding joinCode and adminUid.",
+      "type": "object",
+      "properties": {
+        "garageId": { "type": "string" },
+        "garageName": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "joinCode": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["garageId", "garageName", "adminUid", "adminEmail", "joinCode", "isActive", "createdAt", "updatedAt"]
+    },
+    "GarageJoinCode": {
+      "title": "GarageJoinCode",
+      "description": "Single-document join code lookup table for staff registration (no list).",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "garageId": { "type": "string" },
+        "garageName": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["code", "garageId", "garageName", "adminUid", "isActive", "createdAt"]
+    },
+    "MemberPermissions": {
+      "title": "MemberPermissions",
+      "description": "Granular page visibility and action-level permissions configured by the Garage Admin.",
+      "type": "object",
+      "properties": {
+        "memberUid": { "type": "string" },
+        "garageId": { "type": "string" },
+        "memberRole": { "type": "string", "enum": ["staff", "manager"] },
+        "preset": { "type": "string", "enum": ["view_only", "data_entry", "manager", "custom"] },
+        "permissions": { "type": "object" },
+        "scheduleOverride": { "type": "object" },
+        "updatedByUid": { "type": "string" },
+        "updatedByEmail": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["memberUid", "garageId", "preset", "permissions", "updatedAt"]
+    },
+    "GarageAccessSchedule": {
+      "title": "GarageAccessSchedule",
+      "description": "Garage-wide master On/Off switch, daily working hours, weekly off days, and holiday lock schedule for Staff & Managers.",
+      "type": "object",
+      "properties": {
+        "masterEnabled": { "type": "boolean" },
+        "scheduleEnabled": { "type": "boolean" },
+        "startTime": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "endTime": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "weeklyOffDays": { "type": "array" },
+        "holidays": { "type": "array" },
+        "offMessage": { "type": "string", "maxLength": 300 },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "updatedByUid": { "type": "string" },
+        "updatedByEmail": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["masterEnabled", "scheduleEnabled", "startTime", "endTime", "weeklyOffDays", "holidays", "offMessage", "timezone", "updatedAt"]
+    },
+    "SuperAdminAuditLog": {
+      "title": "SuperAdminAuditLog",
+      "description": "Immutable append-only log of Super Admin approval/block/reactivate actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "action": { "type": "string", "enum": ["approve", "block", "reactivate", "note_update", "bootstrap"] },
+        "targetUid": { "type": "string" },
+        "targetEmail": { "type": "string" },
+        "targetName": { "type": "string" },
+        "targetGarageId": { "type": "string" },
+        "targetGarageName": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["action", "targetUid", "actorUid", "actorEmail", "createdAt"]
+    },
+    "ServiceReminder": {
+      "title": "ServiceReminder",
+      "description": "Smart vehicle service reminder schedule keyed by normalized registration number to prevent duplicates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[A-Z0-9]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "registrationNumber": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "normalizedRegNo": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[A-Z0-9]+$" },
+        "vehicleName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "vehicleCompany": { "type": "string", "maxLength": 80 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "contactNumber": { "type": "string", "maxLength": 24 },
+        "alternateContactNumber": { "type": "string", "maxLength": 24 },
+        "address": { "type": "string", "maxLength": 240 },
+        "customerType": { "type": "string", "enum": ["General", "CarBazar"] },
+        "carBazarId": { "type": "string", "maxLength": 128 },
+        "carBazarName": { "type": "string", "maxLength": 120 },
+        "lastServiceDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "lastServiceKm": { "type": "number" },
+        "lastServiceEntryId": { "type": "string", "maxLength": 128 },
+        "latestOdometerKm": { "type": "number" },
+        "latestOdometerDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "latestEntryId": { "type": "string", "maxLength": 128 },
+        "intervalKm": { "type": "number" },
+        "intervalMonths": { "type": "number" },
+        "alertDaysBefore": { "type": "number" },
+        "avgInputUnit": { "type": "string", "enum": ["day", "month"] },
+        "avgInputValue": { "type": "number" },
+        "avgKmPerDayManual": { "type": "number" },
+        "avgKmPerDayEffective": { "type": "number" },
+        "avgSource": { "type": "string", "enum": ["manual", "blended", "observed"] },
+        "nextDueKm": { "type": "number" },
+        "nextDueByKmDate": { "type": "string", "maxLength": 10 },
+        "nextDueByTimeDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "nextDueDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "dueReason": { "type": "string", "enum": ["km", "time", "both", "snoozed"] },
+        "alertStartDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "status": { "type": "string", "enum": ["active", "snoozed", "paused", "off"] },
+        "snoozedUntilDate": { "type": "string", "maxLength": 10 },
+        "snoozeNote": { "type": "string", "maxLength": 300 },
+        "inactiveReason": { "type": "string", "maxLength": 300 },
+        "inactiveAt": { "type": "string", "maxLength": 64 },
+        "lastReminderSentAt": { "type": "string", "maxLength": 64 },
+        "lastReminderCount": { "type": "number" },
+        "serviceCycleCount": { "type": "number" },
+        "serviceNotes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "id", "ownerUid", "registrationNumber", "normalizedRegNo", "vehicleName", "vehicleCompany",
+        "ownerName", "contactNumber", "alternateContactNumber", "address", "customerType",
+        "carBazarId", "carBazarName", "lastServiceDate", "lastServiceKm", "lastServiceEntryId",
+        "latestOdometerKm", "latestOdometerDate", "latestEntryId", "intervalKm", "intervalMonths",
+        "alertDaysBefore", "avgInputUnit", "avgInputValue", "avgKmPerDayManual",
+        "avgKmPerDayEffective", "avgSource", "nextDueKm", "nextDueByKmDate", "nextDueByTimeDate",
+        "nextDueDate", "dueReason", "alertStartDate", "status", "snoozedUntilDate", "snoozeNote",
+        "inactiveReason", "inactiveAt", "lastReminderSentAt", "lastReminderCount",
+        "serviceCycleCount", "serviceNotes", "createdAt", "updatedAt"
+      ]
+    },
+    "ClockProbe": {
+      "title": "ClockProbe",
+      "description": "Server-authoritative timestamp probe used to detect device clock tampering.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "t": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "t"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Global non-sensitive defaults for trial days, QR unlock window, plans, and support contacts.",
+      "type": "object",
+      "properties": {
+        "defaultTrialDays": { "type": "integer" },
+        "defaultQrWindowMinutes": { "type": "integer" },
+        "plans": { "type": "array" },
+        "supportEmail": { "type": "string" },
+        "supportPhone": { "type": "string" },
+        "allowExpiredExport": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedByUid": { "type": "string" }
+      },
+      "required": ["defaultTrialDays", "defaultQrWindowMinutes", "plans", "supportEmail", "supportPhone", "allowExpiredExport", "updatedAt", "updatedByUid"]
+    },
+    "AdminIdIndex": {
+      "title": "AdminIdIndex",
+      "description": "Uniqueness registry mapping immutable GK-ADM-XXXXXX IDs to Admin UIDs.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string", "pattern": "^GK-ADM-[0-9]{6}$" },
+        "adminUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminUid", "createdAt"]
+    },
+    "PaymentQrVault": {
+      "title": "PaymentQrVault",
+      "description": "Private payment QR image strictly gated by active Super Admin unlock window.",
+      "type": "object",
+      "properties": {
+        "qrImageDataUrl": { "type": "string" },
+        "payeeLabel": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedByUid": { "type": "string" }
+      },
+      "required": ["qrImageDataUrl", "payeeLabel", "updatedAt", "updatedByUid"]
+    },
+    "BillingAccount": {
+      "title": "BillingAccount",
+      "description": "Immutable Admin ID, server-authoritative trial/paid state, clock skew telemetry, and QR access gate.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "adminId": { "type": "string", "pattern": "^GK-ADM-[0-9]{6}$" },
+        "garageName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "subscriptionStatus": { "type": "string", "enum": ["TRIAL_ACTIVE", "ACTIVE_PAID", "EXPIRED", "SUSPENDED"] },
+        "planName": { "type": "string" },
+        "trialDaysGranted": { "type": "number" },
+        "trialStartAt": { "type": "string", "format": "date-time" },
+        "trialEndsAt": { "type": "string", "format": "date-time" },
+        "paidEndsAt": { "type": "string", "format": "date-time" },
+        "onboardingChoice": { "type": "string", "enum": ["", "trial", "pay_now"] },
+        "lastTrustedServerTime": { "type": "string", "format": "date-time" },
+        "maxSeenServerTime": { "type": "string", "format": "date-time" },
+        "clockSkewDetected": { "type": "boolean" },
+        "clockSkewMs": { "type": "number" },
+        "latestReceiptStatus": { "type": "string", "enum": ["none", "under_verification", "approved", "rejected"] },
+        "latestReceiptId": { "type": "string" },
+        "latestReceiptNote": { "type": "string" },
+        "qrAccess": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "adminId", "subscriptionStatus", "trialStartAt", "trialEndsAt", "qrAccess", "updatedAt"]
+    },
+    "PaymentRequest": {
+      "title": "PaymentRequest",
+      "description": "Manual QR unlock request linked to Admin ID and selected plan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "adminId": { "type": "string" },
+        "garageName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "planId": { "type": "string" },
+        "planName": { "type": "string" },
+        "amount": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "qr_unlocked", "receipt_submitted", "approved", "rejected", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["id", "adminUid", "adminId", "planId", "planName", "amount", "durationDays", "status", "createdAt"]
+    },
+    "PaymentReceipt": {
+      "title": "PaymentReceipt",
+      "description": "Uploaded manual payment receipt (compressed image or small PDF) pending Super Admin review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "adminId": { "type": "string" },
+        "garageName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "requestId": { "type": "string" },
+        "planName": { "type": "string" },
+        "durationDays": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "utrRef": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileMimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp", "application/pdf"] },
+        "fileSizeBytes": { "type": "number" },
+        "fileDataUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["under_verification", "approved", "rejected"] },
+        "reviewerNote": { "type": "string" },
+        "reviewedByUid": { "type": "string" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "deviceMeta": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["id", "adminUid", "adminId", "utrRef", "fileMimeType", "fileDataUrl", "status", "createdAt"]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Immutable append-only audit log for trial, clock tamper, QR access, receipt, and account status events.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "actorUid": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["SUPER_ADMIN", "ADMIN", "SYSTEM"] },
+        "targetAdminUid": { "type": "string" },
+        "targetAdminId": { "type": "string" },
+        "garageName": { "type": "string" },
+        "actionType": {
+          "type": "string",
+          "enum": [
+            "TRIAL_STARTED", "DEFAULT_TRIAL_UPDATED", "TRIAL_EXTENDED_OR_REDUCED",
+            "CLOCK_TAMPER_DETECTED", "QR_REQUESTED", "QR_UNLOCKED",
+            "QR_EXPIRED_OR_REVOKED", "RECEIPT_SUBMITTED", "PAYMENT_APPROVED_ACTIVATED",
+            "PAYMENT_REJECTED", "ACCOUNT_SUSPENDED_OR_REACTIVATED"
+          ]
+        },
+        "details": { "type": "object" },
+        "deviceMeta": { "type": "object" }
+      },
+      "required": ["logId", "timestamp", "actorUid", "actorRole", "targetAdminUid", "targetAdminId", "actionType", "details", "deviceMeta"]
+    }
+  },
+  "firestore": {
+    "/appAccounts/{accountUid}": {
+      "schema": { "$ref": "#/entities/AppAccount" },
+      "description": "Global account registry for approval gates and garage linking."
+    },
+    "/garages/{garageId}": {
+      "schema": { "$ref": "#/entities/GarageRecord" },
+      "description": "1-Admin-per-garage registry."
+    },
+    "/garageJoinCodes/{code}": {
+      "schema": { "$ref": "#/entities/GarageJoinCode" },
+      "description": "Exact join-code lookup table."
+    },
+    "/superAdminAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SuperAdminAuditLog" },
+      "description": "Append-only audit log for Super Admin actions."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/GarageProfile" },
+      "description": "Garage profile and settings strictly owned by uid."
+    },
+    "/users/{uid}/memberPermissions/{memberUid}": {
+      "schema": { "$ref": "#/entities/MemberPermissions" },
+      "description": "Granular permissions per linked staff user."
+    },
+    "/users/{uid}/accessControl/{docId}": {
+      "schema": { "$ref": "#/entities/GarageAccessSchedule" },
+      "description": "Global Staff & Manager Access On/Off switch, working hours, weekly off days, and holiday list."
+    },
+    "/users/{uid}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Staff accounts and role permissions scoped to uid."
+    },
+    "/users/{uid}/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/VehicleEntry" },
+      "description": "Vehicle repair entries and bills scoped to uid."
+    },
+    "/users/{uid}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "Payment receipts and transactions scoped to uid."
+    },
+    "/users/{uid}/carBazars/{carBazarId}": {
+      "schema": { "$ref": "#/entities/CarBazarAccount" },
+      "description": "Car Bazar dealer accounts scoped to uid."
+    },
+    "/users/{uid}/editHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/EditHistory" },
+      "description": "Immutable edit/audit log entries scoped to uid."
+    },
+    "/users/{uid}/partsCatalog/{partId}": {
+      "schema": { "$ref": "#/entities/SparePartItem" },
+      "description": "Spare parts & barcode catalog scoped to uid."
+    },
+    "/users/{uid}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupRecord" },
+      "description": "Backup version records scoped to uid."
+    },
+    "/users/{uid}/serviceReminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ServiceReminder" },
+      "description": "Smart vehicle service reminders keyed by normalized registration number."
+    },
+    "/clockProbes/{uid}": {
+      "schema": { "$ref": "#/entities/ClockProbe" },
+      "description": "Server-authoritative timestamp probe per user."
+    },
+    "/platformConfig/{docId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Global platform configuration (trial days, plans, QR window)."
+    },
+    "/adminIdIndex/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminIdIndex" },
+      "description": "Uniqueness registry for immutable Admin IDs."
+    },
+    "/paymentQrVault/{docId}": {
+      "schema": { "$ref": "#/entities/PaymentQrVault" },
+      "description": "Gated payment QR image hidden unless Super Admin unlocks for requesting Admin."
+    },
+    "/billingAccounts/{adminUid}": {
+      "schema": { "$ref": "#/entities/BillingAccount" },
+      "description": "Per-Admin billing, trial period, clock skew telemetry, and QR visibility gate."
+    },
+    "/paymentRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/PaymentRequest" },
+      "description": "Admin QR unlock requests linked to Admin ID and plan."
+    },
+    "/paymentReceipts/{receiptId}": {
+      "schema": { "$ref": "#/entities/PaymentReceipt" },
+      "description": "Uploaded manual payment receipts awaiting Super Admin verification."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Immutable append-only audit log for trial, clock tamper, QR, receipt, and account events."
+    }
+  }
+}

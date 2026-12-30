@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gkautoledger.app",
+      "sha256_cert_fingerprints": [
+        "E2:C9:E6:81:51:46:A5:AE:27:AA:BD:9F:7F:9B:C3:00:6D:23:FA:31:52:82:77:FE:62:64:17:C5:D1:B2:0C:E5"
+      ]
+    }
+  }
+]
